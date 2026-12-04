@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import { womenPrograms, womenServices, phones } from "../data/clinic";
+---
+<Section id="zhinoche" rec="R-U06" class="women section">
+  <div class="container women__grid">
+    <div class="women__aside">
+      <h2 class="h2" data-reveal>Жіноче здоров’я</h2>
+      <p class="lead">На Січових стрільців, 70 приймають акушери-гінекологи та онкогінеколог.</p>
+      <CallButton href={phones.sich.href} label="Записатися до гінеколога" number={phones.sich.display} tone="olive" />
+      <div class="more-links">
+        <FutureLink>Check-up програми</FutureLink>
+        <FutureLink>Лікарі-гінекологи</FutureLink>
+      </div>
+    </div>
+
+    <div class="women__prices">
+      <ul class="programs" role="list">
+        {womenPrograms.map((p) => (
+          <li class="program">
+            <h3 class="program__title">{p.title}</h3>
+            <p class="program__kind">Check-up програма</p>
+            <p class="price"><span class="num">{p.price}</span><span class="price__cur">грн</span></p>
+          </li>
+        ))}
+      </ul>
+      <ul class="services" role="list">
+        {womenServices.map((s) => (
+          <li class="service"><span>{s.title}</span><span class="service__price">{s.price} грн</span></li>
+        ))}
+      </ul>
+      <p class="price-note women__note">Ціни мають ознайомчий характер, точну вартість назве адміністратор.</p>
+    </div>
+  </div>
+</Section>

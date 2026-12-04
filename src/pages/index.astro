@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Women from "../components/Women.astro";
+import Prices from "../components/Prices.astro";
+import DentalLab from "../components/DentalLab.astro";
+import Team from "../components/Team.astro";
+import Branches from "../components/Branches.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { branches, phones } from "../data/clinic";
+
+const title = "Медлюкс — медична практика і стоматологія в Івано-Франківську";
+const description = "Гінекологія, кардіологія, УЗД, стоматологія та власна лабораторія. Дві філії: Січових стрільців, 70 і Галицька, 98. Запис за телефоном 0 800 331 393.";
+
+const dayNames = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const pad = (t: string) => t.padStart(5, "0");
+const location = (b: (typeof branches)[number], type: string) => ({
+  "@type": type,
+  name: `Медлюкс — ${b.street}`,
+  telephone: b.phone.href.replace("tel:", ""),
+  address: { "@type": "PostalAddress", streetAddress: `вул. ${b.street}`, addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+  openingHoursSpecification: b.hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.days.map((d) => dayNames[d]), opens: pad(h.open), closes: pad(h.close) })),
+});
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Медлюкс",
+  description,
+  telephone: phones.main.href.replace("tel:", ""),
+  department: [location(branches[0], "MedicalClinic"), location(branches[1], "MedicalClinic"), { ...location(branches[0], "Dentist"), name: "Медлюкс — стоматологія", openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: dayNames.slice(1, 6), opens: "09:00", closes: "18:00" }] }],
+};
+---
+<Base lang="uk" title={title} description={description} rec="R-S03,R-S04,R-S09">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Women />
+  <Prices />
+  <DentalLab />
+  <Team />
+  <Branches />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+  <script src="../scripts/home.ts"></script>
+</Base>

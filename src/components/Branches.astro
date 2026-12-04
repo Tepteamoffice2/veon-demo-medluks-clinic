@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import BranchStatus from "./BranchStatus.astro";
+import Icon from "./Icon.astro";
+import { branches, phones, socials, mapUrl } from "../data/clinic";
+---
+<Section id="filii" class="branches section on-dark">
+  <div class="container">
+    <div class="branches__head">
+      <div>
+        <h2 class="h2" data-reveal>Філії та запис</h2>
+        <p class="lead branches__lead">Запис за телефоном: адміністратор підбере лікаря й час.</p>
+      </div>
+      <div class="main-number">
+        <a class="main-number__link num" href={phones.main.href}><Icon name="phone" size={32} />{phones.main.display}</a>
+        <span class="main-number__note">Загальний номер, дзвінок безкоштовний</span>
+      </div>
+    </div>
+
+    <div class="bcards">
+      {branches.map((b) => (
+        <article class="bcard" aria-labelledby={`branch-${b.key}`}>
+          <p class="bcard__role">{b.role}</p>
+          <h3 class="bcard__street" id={`branch-${b.key}`}>{b.street}</h3>
+          <a class="bcard__tel num" href={b.phone.href} aria-label={`Подзвонити у філію ${b.street}: ${b.phone.display}`}><span class="visually-hidden">тел. </span>{b.phone.display}</a>
+          <p class="bcard__hours">{b.hoursText.map((h) => <span>{h.charAt(0).toUpperCase() + h.slice(1)}</span>)}</p>
+          <BranchStatus hours={b.hours} />
+          <p class="bcard__addr">
+            <span>{b.address}</span>
+            <a class="link-more" href={mapUrl(b.mapQuery)} target="_blank" rel="noopener" aria-label={`Маршрут до філії ${b.street} на карті (відкриється в новій вкладці)`}><Icon name="pin" size={18} /><span>Маршрут</span></a>
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="socials">
+      <span class="socials__label">Медлюкс у соцмережах</span>
+      {socials.map((s) => (
+        <a class="social" href={s.href} target="_blank" rel="noopener"><Icon name={s.key} size={22} /><span>{s.label}</span></a>
+      ))}
+    </div>
+  </div>
+</Section>

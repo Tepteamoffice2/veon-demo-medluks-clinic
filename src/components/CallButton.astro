@@ -1,0 +1,14 @@
+---
+// Call button with the phone number inside. tone: "sand" on dark bands, "olive" on light ones.
+import Icon from "./Icon.astro";
+interface Props { href: string; number: string; label: string; note?: string; tone?: "sand" | "olive"; size?: "l" | "m"; class?: string; rec?: string; }
+const { href, number, label, note, tone = "olive", size = "m", class: cls, rec } = Astro.props;
+---
+<a class:list={["btn-call", `btn-call--${tone}`, `btn-call--${size}`, cls]} href={href} data-rec={rec}>
+  <Icon name="phone" size={size === "l" ? 24 : 20} class="btn-call__icon" />
+  <span class="btn-call__text">
+    <span class="btn-call__label">{label}</span>
+    <span class="btn-call__number num">{number}</span>
+  </span>
+  {note && <span class="btn-call__note">{note}</span>}
+</a>

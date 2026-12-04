@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { phones } from "../data/clinic";
+---
+<nav class="mbar" aria-label="Швидкий зв’язок" data-mbar data-rec="R-U02">
+  <a class="mbar__call" href={phones.main.href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+  <a class="mbar__branches" href="#filii"><Icon name="pin" size={20} /><span>Філії</span></a>
+</nav>

@@ -1,0 +1,39 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import photo from "../assets/komanda-recepciia.webp";
+
+const proofs = [
+  { title: "Ліцензія МОЗ", text: "На медичну практику: серія АВ № 539772 від 3 червня 2010 р." },
+  { title: "15 років досвіду", text: "Медична практика в Івано-Франківську, ліцензія МОЗ з 2010 року" },
+  { title: "Навчальна база", text: "Заходи для лікарів і студентів на базі центру" },
+  { title: "Власна лабораторія", text: "Аналізи в мережі Лабораторії Медлюкс" },
+];
+---
+<Section id="komanda" rec="R-U08" class="team section">
+  <div class="container">
+    <h2 class="h2" data-reveal>Команда</h2>
+    <div class="team__grid">
+      <figure class="team__photo" data-rec="R-S07">
+        <Picture src={photo} formats={["avif", "webp"]} fallbackFormat="webp" widths={[400, 600, 800]} sizes="(min-width: 1024px) 58vw, 100vw" alt="Лікарі та медсестри Медлюкс у формі біля стійки рецепції клініки" loading="lazy" decoding="async" />
+        <figcaption>Лікарі різних спеціальностей у двох філіях</figcaption>
+      </figure>
+      <div>
+        <blockquote class="team__quote">
+          <p>Комплексний підхід до вашого здоров’я</p>
+          <footer>Принцип роботи Медлюкс</footer>
+        </blockquote>
+        <ul class="proofs" role="list">
+          {proofs.map((p) => (
+            <li class="proof"><h3 class="proof__title">{p.title}</h3><p class="proof__text">{p.text}</p></li>
+          ))}
+        </ul>
+        <div class="more-links">
+          <FutureLink>Усі лікарі</FutureLink>
+          <FutureLink>Про нас</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

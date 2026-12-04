@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { directions, groups, phones } from "../data/clinic";
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const last = directions.length - 1;
+---
+<Section id="napriamky" rec="R-U03" class="directions section">
+  <div class="container" data-directions>
+    <div class="directions__head">
+      <h2 class="h2" data-reveal>Напрямки</h2>
+      <p class="lead">Оберіть групу або введіть назву, і ми позначимо потрібних лікарів. Біля деяких напрямків стоїть ціна консультації чи обстеження «від».</p>
+    </div>
+
+    <div class="dir-tools">
+      <div class="chips" role="group" aria-label="Групи напрямків">
+        {groups.map((g) => <button type="button" class="chip" data-chip={g.key} aria-pressed="false">{g.label}</button>)}
+      </div>
+      <div class="search" role="search">
+        <label class="search__label" for="dir-search">Пошук напрямку</label>
+        <div class="search__field">
+          <Icon name="search" size={20} class="search__icon" />
+          <input class="search__input" id="dir-search" type="search" autocomplete="off" spellcheck="false" placeholder="Наприклад, неврологія" data-dir-search />
+        </div>
+      </div>
+    </div>
+
+    <p class="dir-text">
+      {directions.map((d, i) => (
+        <Fragment>
+          <span class="dir" data-dir data-group={d.group} data-name={d.name}>{d.anchor ? <a class="dir__word" href={d.anchor}>{i === 0 ? cap(d.name) : d.name}</a> : <FutureLink class="dir__word">{i === 0 ? cap(d.name) : d.name}</FutureLink>}{d.from && <sup class="dir__from num">від {d.from} грн</sup>}{i < last ? "," : "."}</span>{i < last ? " " : ""}
+        </Fragment>
+      ))}
+    </p>
+
+    <p class="dir-empty" data-dir-empty hidden>Не знайшли напрямок? Зателефонуйте, і ми підкажемо: <a class="num" href={phones.main.href}>{phones.main.display}</a></p>
+    <p class="visually-hidden" aria-live="polite" data-dir-live></p>
+
+    <div class="dir-foot">
+      <FutureLink>Усі напрямки та лікарі</FutureLink>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-medluks.webp";
+import FutureLink from "./FutureLink.astro";
+import { branches, phones, legal, socials } from "../data/clinic";
+---
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <a href="#top" class="logo" aria-label="Медлюкс — на початок сторінки"><Image src={logo} alt="Медлюкс" width={280} quality={90} class="footer__logo" /></a>
+        <p>Медична практика і стоматологія в Івано-Франківську</p>
+        <p>{legal.name}</p>
+        <p>{legal.license}</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">Філії</p>
+        <ul role="list">
+          <li><a class="num" href={phones.main.href}>{phones.main.display}</a><span>загальний, безкоштовно</span></li>
+          {branches.map((b) => <li><a class="num" href={b.phone.href}>{b.phone.display}</a><span>вул. {b.street}</span></li>)}
+          <li><a class="num" href={phones.lab.href}>{phones.lab.display}</a><span>гаряча лінія лабораторії</span></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">Пацієнтам</p>
+        <ul role="list">
+          <li><FutureLink>Про нас</FutureLink></li>
+          <li><FutureLink>Навчання для лікарів</FutureLink></li>
+          <li><FutureLink>Публічний договір</FutureLink></li>
+          <li><FutureLink>Політика конфіденційності</FutureLink></li>
+          <li><FutureLink>Медичний дисклеймер</FutureLink></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">Соцмережі</p>
+        <ul role="list">
+          {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="footer__bottom">© 2026 Медлюкс. Ціни на сайті мають ознайомчий характер.</p>
+  </div>
+</footer>

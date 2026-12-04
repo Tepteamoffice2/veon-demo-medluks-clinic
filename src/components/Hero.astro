@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import BranchStatus from "./BranchStatus.astro";
+import Icon from "./Icon.astro";
+import { branches, phones } from "../data/clinic";
+---
+<Section id="hero" rec="R-U01,R-U11,R-S02" class="hero on-dark">
+  <div class="container hero__grid">
+    <h1 class="hero__title">Медична практика і стоматологія в Івано-Франківську</h1>
+    <p class="hero__lede">Дві філії, стоматологія і власна лабораторія. Адміністратор підбере лікаря й час.</p>
+    <CallButton class="hero__call" tone="sand" size="l" href={phones.main.href} label="Подзвонити й записатися" number={phones.main.display} note="безкоштовно" />
+    <a class="link-more hero__more" href="#napriamky"><span>Обрати напрямок</span><Icon name="arrow-down" size={18} class="link-more__icon" /></a>
+
+    <ul class="board hero__board" role="list" aria-label="Філії">
+      {branches.map((b) => (
+        <li class="board__row">
+          <p class="board__street">{b.street}</p>
+          <p class="board__hours">{b.hoursText.join(", ")}</p>
+          <BranchStatus hours={b.hours} class="board__status" />
+          <a class="board__tel num" href={b.phone.href} aria-label={`Подзвонити у філію ${b.street}: ${b.phone.display}`}><span class="visually-hidden">тел. </span>{b.phone.display}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

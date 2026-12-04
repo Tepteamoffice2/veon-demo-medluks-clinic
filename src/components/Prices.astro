@@ -1,0 +1,39 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { priceGroups, phones } from "../data/clinic";
+---
+<Section id="tsiny" rec="R-U04" class="prices section">
+  <div class="container">
+    <div class="prices__head">
+      <h2 class="h2" data-reveal>Скільки коштує</h2>
+      <p class="prices__note">Ціни мають ознайомчий характер, точну вартість назве адміністратор під час запису.</p>
+    </div>
+
+    <div class="pgroups">
+      {priceGroups.map((g) => (
+        <details class="pgroup" open data-pgroup>
+          <summary class="pgroup__sum">
+            <h3 class="pgroup__title">{g.title}</h3>
+            <Icon name="chevron" size={24} class="pgroup__chev" />
+          </summary>
+          <ul class="pgroup__list" role="list">
+            {g.items.map((it) => (
+              <li class="pitem">
+                <p class="price"><span class="num">{it.price}</span><span class="price__cur">грн</span></p>
+                <p class="pitem__name">{it.title}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+
+    <div class="prices__foot">
+      <CallButton href={phones.main.href} label="Уточнити ціну й записатися" number={phones.main.display} tone="olive" />
+      <FutureLink>Повний прайс</FutureLink>
+    </div>
+  </div>
+</Section>

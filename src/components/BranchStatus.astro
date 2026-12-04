@@ -1,0 +1,8 @@
+---
+// Live "open now" line computed in the browser from published hours (Europe/Kyiv). Space is reserved, so no layout shift.
+// Without scripting the line stays empty and the hours next to it carry the information.
+import type { Hours } from "../data/clinic";
+interface Props { hours: Hours[]; class?: string; }
+const { hours, class: cls } = Astro.props;
+---
+<p class:list={["status", cls]} data-status={JSON.stringify(hours)}><span class="status__text"></span></p>

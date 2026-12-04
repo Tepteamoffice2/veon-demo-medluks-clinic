@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/clinic";
+---
+<div class="pair">
+  <Section id="stomatolohiia" class="dental">
+    <div class="pair__inner">
+      <h2 class="h2" data-reveal>Стоматологія</h2>
+      <p class="lead">Терапевтична стоматологія та професійна гігієна в філії на Січових стрільців, 70.</p>
+      <div class="dental__price">
+        <span class="dental__price-name">Професійна гігієна</span>
+        <span class="price"><span class="num">2000</span><span class="price__cur">грн</span></span>
+      </div>
+      <ul class="facts-list" role="list">
+        <li><Icon name="pin" size={20} /><span>м. Івано-Франківськ, вул. Січових стрільців, 70</span></li>
+        <li><Icon name="clock" size={20} /><span>Пн–пт 9:00–18:00; графік на суботу уточнюйте за телефоном</span></li>
+      </ul>
+      <div class="more-links more-links--tight">
+        <CallButton href={phones.sich.href} label="Записатися до стоматолога" number={phones.sich.display} tone="olive" />
+        <FutureLink>Усе про стоматологію</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="laboratoriia" rec="R-U10" class="lab on-dark">
+    <div class="pair__inner">
+      <h2 class="h2" data-reveal>Лабораторія</h2>
+      <p class="lead">Власна діагностична лабораторія Медлюкс: аналізи можна здати в пунктах мережі або вдома.</p>
+      <p class="lab__big"><span class="lab__num num">479</span><span class="lab__num-label">видів аналізів</span></p>
+      <ul class="lab__points" role="list">
+        <li>Забір аналізів удома</li>
+        <li>3 міста, 10 пунктів</li>
+      </ul>
+      <div class="more-links more-links--tight">
+        <CallButton href={phones.lab.href} label="Гаряча лінія лабораторії" number={phones.lab.display} tone="sand" />
+        <FutureLink>Аналізи та ціни</FutureLink>
+      </div>
+    </div>
+  </Section>
+</div>

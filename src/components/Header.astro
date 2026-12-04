@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-medluks.webp";
+import Icon from "./Icon.astro";
+import { phones } from "../data/clinic";
+
+const nav = [
+  { href: "#napriamky", label: "Напрямки" },
+  { href: "#zhinoche", label: "Жіноче здоров’я" },
+  { href: "#tsiny", label: "Ціни" },
+  { href: "#stomatolohiia", label: "Стоматологія" },
+  { href: "#laboratoriia", label: "Лабораторія" },
+  { href: "#filii", label: "Філії" },
+];
+---
+<header class="site-header on-dark" data-rec="R-U02,R-U10">
+  <div class="container site-header__bar">
+    <a class="logo" href="#top" aria-label="Медлюкс — на початок сторінки">
+      <Image src={logo} alt="Медлюкс" width={280} quality={90} loading="eager" class="logo__img" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list" role="list">
+        {nav.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="header-phone num" href={phones.main.href} aria-label={`Подзвонити: ${phones.main.display}, безкоштовно`}>
+      <Icon name="phone" size={20} />
+      <span class="header-phone__num">{phones.main.display}</span>
+    </a>
+    <a class="btn btn--sand header-cta" href="#filii">Записатися</a>
+
+    <details class="menu" data-menu>
+      <summary class="menu__toggle" aria-label="Меню">
+        <Icon name="menu" size={24} class="menu__icon-open" />
+        <Icon name="close" size={24} class="menu__icon-close" />
+      </summary>
+      <div class="menu__panel">
+        <nav aria-label="Розділи сторінки (меню)">
+          <ul class="menu__list" role="list">
+            {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <ul class="menu__phones" role="list">
+          {[phones.main, phones.sich, phones.hal].map((p) => (
+            <li><a class="menu__phone" href={p.href}><span class="num">{p.display}</span><span class="menu__phone-label">{p.label}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>
